@@ -11,14 +11,23 @@
 - Wenn sich Texte bei „Fragen und Antworten“ ändern: auch die strukturierten Daten (FAQPage im Kopf von index.html) und llms.txt anpassen.
 - Hero-Video (6,4 MB) neu komprimieren, Ziel unter 2 MB. Lokal fehlt dafür ein Werkzeug (z. B. HandBrake oder ffmpeg).
 
-- Google Search Console: eingerichtet am 2026-11-23 (Konto btimo2766@gmail.com, Domain-Property aristeiaconsulting.de, TXT-Eintrag bei IONOS nicht löschen). Sitemap eingereicht, Indexierung der Startseite beantragt.
-- Google-Unternehmensprofil: angelegt am 2026-11-23 (Konto timo@aristeiaconsulting.de, ARISTEIA Consulting, Kategorie Personal Trainer, Einzugsgebiet 8 Orte, Adresse ausgeblendet). Video-Bestätigung am 2026-11-24 eingereicht, wartet auf Prüfung durch Google. Danach Beschreibung, weitere Kategorien, Fotos, Bewertungen.
-- Noch offen: Bing Webmaster Tools (Import aus Search Console).
+- Google Search Console: Domain-Property aristeiaconsulting.de, einziger Inhaber timo@aristeiaconsulting.de (bestätigt über TXT google-site-verification=ad3Pan... bei IONOS, NICHT löschen). btimo2766@gmail.com am 2026-11-24 entfernt, dessen TXT-Eintrag gelöscht. Sitemap: Erfolgreich, 3 Seiten.
+- Google-Unternehmensprofil: angelegt am 2026-11-23 (Konto timo@aristeiaconsulting.de, ARISTEIA Consulting, Kategorie Personal Trainer, Einzugsgebiet 8 Orte, Adresse ausgeblendet). Bestätigt (Stand 2026-11-30), live in Suche und Maps. Am 2026-11-30 ergänzt: neue Beschreibung (Ich-Form), Kategorien Gesundheitsberater + Ernährungsberater, LinkedIn, 5 eigene Leistungen. Logo (profilbild-1080x1080.png) am 2026-11-30 von Timo hochgeladen. Profil komplett.
 
 ## Auffindbarkeit (Stand 2026-11-24)
 - Erledigt: Search Console, Sitemap (Datum aktualisiert), robots.txt, Seitentitel gekürzt ("Gesundheit für Unternehmer am Bodensee | ARISTEIA"), Hero-Video 5,9 -> 1,9 MB, alte vercel.app-Adresse leitet per 308 auf www.aristeiaconsulting.de.
 - Google Analytics: AKTIV seit 2026-11-24 (Konto timo@aristeiaconsulting.de, Konto "ARISTEIA Consulting", Property www.aristeiaconsulting.de, Mess-ID G-FPV1WB0YBD). Lädt nur nach Zustimmung im Cookie-Banner, Widerruf über "Cookie-Einstellungen" im Footer. Datenweitergabe an Google aus, Google-Signale aus, Aufbewahrung 14 Monate, Datenverarbeitungsbedingungen (AVV) akzeptiert. OFFEN: neuen Abschnitt "Google Analytics" in datenschutz.html vom Anwalt gegenlesen lassen.
-- Trustpilot: Registrierung am 2026-11-24 abgeschickt (ARISTEIA Consulting, timo@aristeiaconsulting.de). OFFEN: Aktivierungslink in der E-Mail klicken, Passwort setzen. Danach Bewertungslink holen.
-- Google-Bewertungen: nach Bestätigung des Unternehmensprofils Bewertungslink an erste Kunden.
-- Bing Webmaster Tools: später, Import aus der Search Console.
+- Trustpilot: aktiv seit 2026-11-24 (ARISTEIA Consulting, timo@aristeiaconsulting.de). Bewertungslink für Kunden: https://de.trustpilot.com/evaluate/aristeiaconsulting.de, Profil: https://de.trustpilot.com/review/aristeiaconsulting.de. Link auf der Website erst einbauen, wenn erste Bewertungen da sind (ohne Trustpilot-Widget, wegen Datenschutz).
+- Google-Bewertungen: Bewertungslink https://g.page/r/CQLa10vjqD33EBM/review an erste Kunden schicken.
+- Bing Webmaster Tools: eingerichtet am 2026-11-24 mit timo@aristeiaconsulting.de (Google-Anmeldung), Import aus Search Console, Sitemap eingereicht, Startseite zur Indexierung eingereicht. Bing hat Lesezugriff auf die Search Console.
 - PageSpeed Insights selbst prüfen: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.aristeiaconsulting.de%2F
+
+## Für den Anwalt: Datenschutzerklärung (Stand 24.11.2026) gegenlesen
+Alte Fassung zum Vergleich: _archiv/datenschutz.vor-ergaenzung-2026-11-24.html
+Neu oder geändert, bitte besonders prüfen:
+1. Abschnitt 3 "Google Analytics" und der Cookie-Banner auf der Startseite (Texte, Gestaltung: beide Buttons gleich groß).
+2. Abschnitt 3 "Kontakt per E-Mail" (Google Workspace als Auftragsverarbeiter, USA/DPF). Prüfen, ob der AV-Vertrag in Google Workspace aktiv ist.
+3. Abschnitt 3 "Hosting": Speicherdauer der Server-Logs (Vercel Hobby: Laufzeit-Logs ca. 1 Stunde, Vercel-eigene Sicherheitslogs ggf. länger).
+4. Abschnitt 5: Widerspruchsrecht Art. 21 hervorgehoben, Widerruf Art. 7 Abs. 3, zuständige Aufsichtsbehörde (LfDI Baden-Württemberg), Pflicht zur Angabe von Daten / keine automatisierte Entscheidung (Art. 13 Abs. 2 lit. e, f).
+5. Durchgehend Ich-Form statt "wir/Betreiber".
+Wichtig, außerhalb der Website: eigene Datenschutzinformation für Kunden (Gesundheitsdaten Art. 9, Blutwerte, WHOOP, WhatsApp Business, Zusammenarbeit mit Dr. Sailer, Einwilligungen). Abschnitt 7 der Website-Erklärung reicht dafür nicht.
