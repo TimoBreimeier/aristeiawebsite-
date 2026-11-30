@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="ARISTEIA · Gesundheits-Sparringspartner für Unternehmer am Bodensee">
 <meta name="twitter:description" content="Gesundheit mit System für Unternehmer am Bodensee: Kennzahlen jede Woche, WHOOP inklusive, persönlich vor Ort. Kostenloses Erstgespräch per Video.">
 <meta name="twitter:image" content="https://www.aristeiaconsulting.de/og-image.jpg">
-<title>Personal Trainer für Unternehmer am Bodensee | ARISTEIA</title>
+<title>Gesundheit für Unternehmer am Bodensee | ARISTEIA</title>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1357,6 +1357,43 @@ html.dlg-open,html.dlg-open body{overflow:hidden}
 .consent__save{width:100%}
 @media (max-width:420px){.consent{padding:26px 20px 22px}.consent__btns{grid-template-columns:1fr}.consent__titel{font-size:19px}}
 </style>
+<style id="mobile-ablauf-check">
+/* Handy: "So funktioniert" als Karussell mit Navigation, Listen statt Pillen. Kurz-Check kompakter. */
+.hnav{display:none}
+@media (max-width:767px){
+.stack{scroll-snap-type:x mandatory;scroll-padding:0 24px}
+.stack::after{content:"";flex:0 0 12px}
+.stack-card{flex:0 0 84vw;scroll-snap-align:start;padding:16px;border-radius:24px}
+.stack-copy{padding:8px 4px 0;gap:10px}
+.stack-copy h3{font-size:22px;line-height:1.15}
+.stack-copy p{font-size:16px;line-height:1.55}
+.stack-copy .label{font-size:12px}
+.stack-media .panel .k{font-size:12px}
+.stack-media .panel li{font-size:14px}
+.stack-media .const{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin-top:6px}
+.stack-media .const .tg{position:relative!important;display:block;padding:11px 0 11px 22px!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:none!important;color:#FFFFFF!important;font-size:15px!important;line-height:1.35;white-space:normal;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.stack-media .const .tg::before{content:"";position:absolute;inset:auto;left:0;top:50%;width:12px;height:1.5px;padding:0;border-radius:0;background:#BFD2EA;-webkit-mask:none;mask:none}
+.hnav{display:flex;align-items:center;gap:14px;padding:16px 24px 0}
+.hnav-count{flex:none;min-width:56px;font-size:13px;color:#5F605C;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hnav-line{position:relative;flex:1;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.hnav-line i{position:absolute;top:0;bottom:0;left:0;width:var(--w,25%);background:#183A66;border-radius:2px;transform:translateX(calc(var(--p,0) * 100%));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hnav-btns{flex:none;display:flex;gap:8px}
+.hnav button{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #CFD1CD;background:#FFFFFF;color:var(--ink);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease}
+.hnav button svg{width:16px;height:16px}
+.hnav button:disabled{opacity:.35;cursor:default}
+.hnav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* Kurz-Check kürzer */
+.check-copy{padding:32px 24px;gap:14px}
+.check-copy .or{padding-left:0}
+.check-copy .or a{display:inline-flex;align-items:center;min-height:44px}
+.check-preview{padding:20px 14px}
+.qprev{padding:20px;gap:8px}
+.qp-q{font-size:17px}
+.qp-o{padding:10px 12px}
+.qp-o:nth-of-type(3),.qp-o:nth-of-type(6){display:none}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){.hnav-line i{transition:none}}
+</style>
 <script src="/js/lenis.min.js"></script>
 <script>
 (function(){
@@ -1737,5 +1774,37 @@ window.toggleMenu=function(){document.getElementById('dropdownMenu').classList.t
 window.closeMenu=function(){document.getElementById('dropdownMenu').classList.remove('open')};
 </script>
 
+<script>
+/* Handy: Navigation für das Karussell "So funktioniert" (Zähler, Messlinie, Pfeile, Tastatur) */
+(function(){
+  var track = document.querySelector('.stack'); if (!track || !window.matchMedia('(max-width: 767px)').matches) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(track.querySelectorAll('.stack-card')), n = items.length; if (n < 2) return;
+  var pad2 = function(v){ return (v < 10 ? '0' : '') + v; };
+  var arr = function(d){ return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + (d < 0 ? 'M10 3.5 5.5 8 10 12.5' : 'M6 3.5 10.5 8 6 12.5') + '"/></svg>'; };
+  track.setAttribute('role', 'region'); track.setAttribute('aria-roledescription', 'Karussell'); track.setAttribute('aria-label', 'So funktioniert: Schritte'); track.tabIndex = 0;
+  items.forEach(function(it, i){ it.setAttribute('role', 'group'); it.setAttribute('aria-roledescription', 'Folie'); it.setAttribute('aria-label', 'Schritt ' + (i + 1) + ' von ' + n); });
+  var nav = document.createElement('div'); nav.className = 'hnav';
+  nav.innerHTML = '<span class="hnav-count" aria-hidden="true">01 / ' + pad2(n) + '</span><span class="hnav-line" aria-hidden="true"><i></i></span><span class="hnav-btns"><button type="button" aria-label="Vorheriger Schritt">' + arr(-1) + '</button><button type="button" aria-label="Nächster Schritt">' + arr(1) + '</button></span>';
+  track.insertAdjacentElement('afterend', nav);
+  var count = nav.querySelector('.hnav-count'), bar = nav.querySelector('.hnav-line i'), btns = nav.querySelectorAll('button'), prev = btns[0], next = btns[1], idx = 0;
+  bar.style.setProperty('--w', (100 / n) + '%');
+  var pl = function(){ return parseFloat(getComputedStyle(track).paddingLeft) || 0; };
+  var current = function(){
+    var x = track.scrollLeft, best = 0, bd = 1e9;
+    items.forEach(function(it, i){ var d = Math.abs(it.offsetLeft - pl() - x); if (d < bd) { bd = d; best = i; } });
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = n - 1;
+    return best;
+  };
+  var paint = function(){ idx = current(); count.textContent = pad2(idx + 1) + ' / ' + pad2(n); bar.style.setProperty('--p', idx); prev.disabled = idx === 0; next.disabled = idx === n - 1; };
+  var goTo = function(i){ i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: items[i].offsetLeft - pl(), behavior: reduce ? 'auto' : 'smooth' }); };
+  prev.addEventListener('click', function(){ goTo(idx - 1); });
+  next.addEventListener('click', function(){ goTo(idx + 1); });
+  track.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1); } });
+  var raf = 0; track.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; paint(); }); }, { passive: true });
+  window.addEventListener('resize', paint, { passive: true });
+  paint();
+})();
+</script>
 </body>
 </html>
