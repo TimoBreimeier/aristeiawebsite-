@@ -63,6 +63,7 @@ export default async function handler(req, res) {
     if (message.length > 2000) return res.status(400).json({ error: 'Message too long' });
     if (/http|https|www/.test(name)) return res.status(400).json({ error: 'Invalid input' });
 
+    const source = body.source === 'linkedin' ? 'LinkedIn-Seite' : '';
     const check = body.check;
     const hasCheck = !!check && Array.isArray(check.answers) && check.answers.length === QUESTIONS.length
       && check.answers.every(a => typeof a === 'string' && a.length <= 200) && PERSONAS[check.persona];
@@ -74,6 +75,7 @@ export default async function handler(req, res) {
       + (phone ? row('Telefon:', escapeHtml(phone)) : '')
       + (company ? row('Unternehmen:', escapeHtml(company)) : '')
       + (role ? row('Rolle:', escapeHtml(role)) : '')
+      + (source ? row('Quelle:', source) : '')
       + (message ? row('Nachricht:', `<pre style="margin:0; white-space: pre-wrap; font-family: inherit;">${escapeHtml(message)}</pre>`) : '');
     if (hasCheck) {
       html += '<tr><td style="padding: 16px 8px 8px; border-bottom: 1px solid #ddd;" colspan="2"><strong>KURZ-CHECK (mit Einwilligung)</strong></td></tr>'
@@ -84,7 +86,7 @@ export default async function handler(req, res) {
 
     const confirmationHtml = `<h2 style="font-family: Arial, sans-serif;">Hallo ${escapeHtml(name)},</h2><p style="font-family: Arial, sans-serif; line-height: 1.6;">danke für deine Anfrage. Sie ist bei mir angekommen.</p><p style="font-family: Arial, sans-serif; line-height: 1.6;">Ich melde mich innerhalb von 24 Stunden an Werktagen persönlich bei dir.</p><p style="font-family: Arial, sans-serif; line-height: 1.6;">Viele Grüße<br><strong>Timo Breimeier</strong></p>`;
 
-    const subject = `Neue Anfrage: ${name}${company ? ', ' + company : ''}${hasCheck ? ' (mit Kurz-Check)' : ''}`;
+    const subject = `Neue Anfrage: ${name}${company ? ', ' + company : ''}${hasCheck ? ' (mit Kurz-Check)' : ''}${source ? ' (' + source + ')' : ''}`;
     await sendEmailWithFallback(process.env.CONTACT_TO || 'timo@aristeiaconsulting.de', subject, html, email);
     await sendEmailWithFallback(email, 'Deine Anfrage bei ARISTEIA', confirmationHtml, process.env.CONTACT_REPLY_TO || 'timo@aristeiaconsulting.de');
 
