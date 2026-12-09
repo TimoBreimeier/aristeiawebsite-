@@ -737,7 +737,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <div class="shade"></div>
 <div class="hero-copy">
 <p class="hero-kicker">Die Unternehmensberatung für deine Gesundheit</p>
-<h1>Du führst dein Unternehmen mit Zahlen. Jetzt auch deine Leistung.</h1>
+<h1><span class="h1-d">Du führst dein Unternehmen mit Zahlen. Jetzt auch deine Leistung.</span><span class="h1-m">Gesundheit ist dein neues Statussymbol.</span></h1>
 <div class="cta"><a class="btn light" href="#" onclick="openContactModal(); return false;">Erstgespräch vereinbaren</a><span class="cta-note">30 Minuten, per Video, kostenlos.</span></div>
 </div>
 <div class="hero-facts"><span>KENNZAHLEN JEDE WOCHE</span><span>WHOOP INKLUSIVE</span><span>PERSÖNLICH AM BODENSEE</span></div>
@@ -1394,6 +1394,13 @@ html.dlg-open,html.dlg-open body{overflow:hidden}
 .qp-o:nth-of-type(3),.qp-o:nth-of-type(6){display:none}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.hnav-line i{transition:none}}
+/* Handy: eigener Hero-Satz, keine Fakten unten */
+.h1-m{display:none}
+@media (max-width:767px){
+.hero-copy h1 .h1-d{display:none}
+.hero-copy h1 .h1-m{display:inline}
+.hero-facts{display:none}
+}
 /* Handy: Erstgespräch-Leiste unten */
 .cbar{display:none}
 @media (max-width:767px){
@@ -1427,7 +1434,7 @@ html.dlg-open,html.dlg-open body{overflow:hidden}
 
   // Hero: Wörter einblenden
   var h1 = document.querySelector('.hero-copy h1');
-  if (h1) { h1.innerHTML = h1.textContent.trim().split(/\s+/).map(function(w, i){ return '<span class="hw" style="animation-delay:' + (0.2 + i * 0.07).toFixed(2) + 's">' + w + '</span>'; }).join(' '); }
+  if (h1) { (h1.querySelectorAll('.h1-d, .h1-m').length ? Array.prototype.slice.call(h1.querySelectorAll('.h1-d, .h1-m')) : [h1]).forEach(function(part){ part.innerHTML = part.textContent.trim().split(/\s+/).map(function(w, i){ return '<span class="hw" style="animation-delay:' + (0.2 + i * 0.07).toFixed(2) + 's">' + w + '</span>'; }).join(' '); }); }
 
   // Pfeile in Buttons
   $('.btn').forEach(function(b){ if (b.tagName === 'A') b.insertAdjacentHTML('beforeend', '<span class="arr" aria-hidden="true">→</span>'); });
