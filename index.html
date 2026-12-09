@@ -738,7 +738,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <div class="hero-copy">
 <p class="hero-kicker">Die Unternehmensberatung für deine Gesundheit</p>
 <h1><span class="h1-d">Du führst dein Unternehmen mit Zahlen. Jetzt auch deine Leistung.</span><span class="h1-m">Gesundheit ist dein neues Statussymbol.</span></h1>
-<div class="cta"><a class="btn light" href="#" onclick="openContactModal(); return false;">Erstgespräch vereinbaren</a><span class="cta-note">30 Minuten, per Video, kostenlos.</span></div>
+<div class="cta"><a class="btn light shine" href="#" onclick="openContactModal(); return false;">Erstgespräch vereinbaren</a><span class="cta-note">30 Minuten, per Video, kostenlos.</span></div>
 </div>
 <div class="hero-facts"><span>KENNZAHLEN JEDE WOCHE</span><span>WHOOP INKLUSIVE</span><span>PERSÖNLICH AM BODENSEE</span></div>
 </div>
@@ -1394,6 +1394,12 @@ html.dlg-open,html.dlg-open body{overflow:hidden}
 .qp-o:nth-of-type(3),.qp-o:nth-of-type(6){display:none}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.hnav-line i{transition:none}}
+/* Hero-Button: Schimmer und leichter Glanz wie auf der LinkedIn-Seite */
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,rgba(191,210,234,0) 0%,rgba(191,210,234,.85) 50%,rgba(191,210,234,0) 100%);transform:translateX(-120%) skewX(-18deg);animation:shine 3.8s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
+.hero .btn.shine{box-shadow:0 10px 34px rgba(191,210,234,.28),0 2px 6px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){.shine::after{animation:none;display:none}}
 /* Handy: eigener Hero-Satz, keine Fakten unten */
 .h1-m{display:none}
 @media (max-width:767px){
