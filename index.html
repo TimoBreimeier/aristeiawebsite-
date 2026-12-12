@@ -1036,7 +1036,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <div class="wrap center">
 <h2 class="h2">Deine ganze Begleitung <span class="soft">in deiner Hosentasche.</span></h2>
 <p class="lead">Keine neue App, kein neues Passwort. Check-in, Wochenbericht und Rückmeldungen laufen über WhatsApp, deine Werte misst WHOOP. Die WHOOP-Mitgliedschaft ist inklusive.</p>
-<a class="btn" href="#ablauf">So läuft die Begleitung</a>
+<a class="btn shine app-cta" href="#ablauf">So läuft die Begleitung</a>
 </div>
 <div class="wrap">
 <div class="app-media">
@@ -1426,6 +1426,9 @@ html.dlg-open,html.dlg-open body{overflow:hidden}
 .shine::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,rgba(191,210,234,0) 0%,rgba(191,210,234,.85) 50%,rgba(191,210,234,0) 100%);transform:translateX(-120%) skewX(-18deg);animation:shine 3.8s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
 @keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
 .hero .btn.shine{box-shadow:0 10px 34px rgba(191,210,234,.28),0 2px 6px rgba(0,0,0,.18)}
+/* Button in "Deine ganze Begleitung": hervorgehoben */
+.app .btn.app-cta{font-weight:600;min-height:56px;padding:0 34px;box-shadow:0 14px 34px rgba(24,58,102,.28),0 3px 8px rgba(14,20,32,.16)}
+.app .btn.app-cta:hover{opacity:1;box-shadow:0 18px 40px rgba(24,58,102,.34),0 4px 10px rgba(14,20,32,.18)}
 @media (prefers-reduced-motion:reduce){.shine::after{animation:none;display:none}}
 /* Handy: eigener Hero-Satz, keine Fakten unten */
 .h1-m{display:none}
