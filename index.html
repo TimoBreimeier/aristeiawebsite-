@@ -180,6 +180,14 @@
     },
     {
      "@type": "Question",
+     "name": "Muss ich Kalorien zählen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Erfasst werden sie, zählen musst du nicht. Du fotografierst deine Mahlzeit in einer App. Eine KI ordnet sie ein, du wiegst nichts ab und tippst nichts ein. Dein Kalorienziel steht in deinem Gesundheits-Businessplan."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Wo bist du vor Ort?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -861,7 +869,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <div class="stack-copy">
 <span class="label">Plan</span>
 <h3>Dein Gesundheits-Businessplan</h3>
-<p>Drei Quartalsziele mit Kennzahl, Trainingsplan, Ernährungsrahmen, Zeitbudget und Plan B. Als PDF und gedruckt in deiner Mappe.</p>
+<p>Drei Quartalsziele mit Kennzahl, Trainingsplan, Kalorienziel, Zeitbudget und Plan B. Als PDF und gedruckt in deiner Mappe.</p>
 </div>
 <div class="stack-media">
 <img src="images/sektionen/124306_98eec71b-8dea-4cf4-9e18-67e9f8184891.jpeg" alt="" loading="lazy"><div class="tint b"></div>
@@ -955,7 +963,6 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <img src="images/sektionen/124322_fce5d027-4830-4a76-9bbf-2197528b744a.jpeg" alt="" loading="lazy"><div class="tint m"></div>
 <div class="center-box"><div class="list-card">
 <div><img src="images/lifestyle-bilder/1_schlaf.jpg" alt=""><span><b>Feste Schlafenszeit</b><span>Experiment, Woche 4 bis 7</span></span></div>
-<div><img src="images/lifestyle-bilder/11_ernaehrung-im-alltag.jpg" alt=""><span><b>Ernährungsrahmen mittags</b><span>5 Tage pro Woche</span></span></div>
 <div><img src="images/lifestyle-bilder/8_kraft.jpg" alt=""><span><b>Studio 1</b><span>Montag und Donnerstag</span></span></div>
 </div></div>
 <div class="cap">Ein Plan, der in deinen Kalender passt</div>
@@ -1035,7 +1042,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <section class="app">
 <div class="wrap center">
 <h2 class="h2">Deine ganze Begleitung <span class="soft">in deiner Hosentasche.</span></h2>
-<p class="lead">Keine neue App, kein neues Passwort. Check-in, Wochenbericht und Rückmeldungen laufen über WhatsApp, deine Werte misst WHOOP. Die WHOOP-Mitgliedschaft ist inklusive.</p>
+<p class="lead">Wenig Aufwand, klare Werte. Check-in, Wochenbericht und Rückmeldungen laufen über WhatsApp. Deine Werte misst WHOOP, deine Mahlzeiten erfasst du per Foto. Die WHOOP-Mitgliedschaft ist inklusive.</p>
 <a class="btn shine cta-pop" href="#ablauf">So läuft die Begleitung</a>
 </div>
 <div class="wrap">
@@ -1080,6 +1087,7 @@ footer{background:var(--night);color:#FFFFFF;padding:70px 0 40px}
 <h2 class="h2">Fragen <span class="soft">und Antworten.</span></h2>
 <div class="faq-list">
 <details><summary>Bist du Personal Trainer?</summary><p>Ja. Ich bin Personal Trainer mit A-Lizenz und Diplom in Sport und Gesundheit. Bei ARISTEIA ist das Personal Training ein Teil deiner Begleitung, dazu kommen Schlaf, Ernährung, Stress und deine Kennzahlen. Mehr als Fitness-Coaching, aber das Training gehört fest dazu.</p></details>
+<details><summary>Muss ich Kalorien zählen?</summary><p>Erfasst werden sie, zählen musst du nicht. Du fotografierst deine Mahlzeit in einer App. Eine KI ordnet sie ein, du wiegst nichts ab und tippst nichts ein. Dein Kalorienziel steht in deinem Gesundheits-Businessplan.</p></details>
 <details><summary>Wo bist du vor Ort?</summary><p>Persönlich am Bodensee: in Markdorf, Friedrichshafen, Überlingen, Meersburg, Tettnang, Ravensburg, Lindau und Konstanz.</p></details>
 <details><summary>Wie viel Zeit kostet mich das?</summary><p>Etwa 1,5 bis 2,5 Stunden pro Woche, dein Training eingerechnet.</p></details>
 <details><summary>Was kostet ARISTEIA?</summary><p>Das besprechen wir im Erstgespräch, passend zu deinem Ziel. Das Erstgespräch ist kostenlos.</p></details>
@@ -1883,4 +1891,10 @@ window.closeMenu=function(){document.getElementById('dropdownMenu').classList.re
   var io = new IntersectionObserver(function(en){ en.forEach(function(e){ ends.set(e.target, e.isIntersecting); }); atEnd = Array.from(ends.values()).some(Boolean); update(); });
   Array.prototype.forEach.call(document.querySelectorAll('#erstgespraech, footer'), function(el){ io.observe(el); });
   new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['class'] });
-  if (menu) 
+  if (menu) new MutationObserver(update).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+  mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update);
+})();
+</script>
+</body>
+</html>
